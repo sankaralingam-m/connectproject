@@ -1,0 +1,313 @@
+/* -------------------------
+  Base / Variables
+------------------------- */
+:root{
+  --primary:#0d6efd;
+  --muted:#6c757d;
+  --bg:#f8f9fa;
+  --card:#ffffff;
+  --text:#212529;
+  --accent:#6f42c1;
+  --radius:14px;
+}
+
+/* Reset body */
+*{box-sizing:border-box}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  transition: background .3s ease;
+}
+
+/* Page load fade */
+.page-fade{opacity:0; transform: translateY(4px); animation: pageIn .45s ease forwards}
+
+/* Navbar shrink animation */
+#mainNavbar{transition: all .25s ease}
+#mainNavbar.shrink{padding-top:.25rem; padding-bottom:.25rem; box-shadow:0 6px 18px rgba(17,24,39,.06); transform: translateY(-2px)}
+.nav-item:hover{background-color:rgb(38, 42, 255); border-radius: 10px;}
+.nav-item a:hover{
+    color: white;
+}
+.nav-link active a:hover{
+color: white;
+}
+/* Brand mark */
+.brand-mark{width:46px; height:46px;background: none; border-radius:10px; box-shadow:0 6px 20px rgba(13,110,253,.12);}
+
+/* Hero */
+.hero-note{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.9)); border-radius:12px}
+.hero-title{letter-spacing:.2px}
+.btn-primary{background:var(--primary); border-color:var(--primary); margin: 2px;}
+.btn-primary:hover{transform: translateY(-3px); box-shadow: 0 10px 30px rgba(13,110,253,.12); transition: all .22s ease}
+
+/* Carousel */
+.carousel-img{height:360px; object-fit:cover; border-radius:12px 12px 0 0}
+@media(min-width:992px){ .carousel-img{height:420px} }
+
+/* Feature cards */
+.feature-card i{color:var(--primary)}
+.feature-card{background:var(--card); transition: transform .28s ease, box-shadow .28s ease}
+.feature-card:hover{transform: translateY(-6px); box-shadow:0 18px 40px rgba(15,23,42,.06)}
+
+/* Step badge */
+.step-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(180deg,var(--primary),#0056d6);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(13,110,253,.12)}
+
+
+/* Footer social hover */
+.social-ic{transition: transform .18s ease, color .18s ease}
+.social-ic:hover{transform: translateY(-3px)}
+
+/* Back to top */
+.back-to-top{position:fixed; right:18px; bottom:18px; display:none; z-index:1200; border-radius:10px; box-shadow:0 8px 26px rgba(15,23,42,.12)}
+
+/* Reveal animations (used with JS observer) */
+.reveal-up, .reveal-left, .reveal-right, .reveal-scale {
+  opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1);
+}
+.reveal-left{transform: translateX(-26px)}
+.reveal-right{transform: translateX(26px)}
+.reveal-scale{transform: scale(.98) translateY(12px)}
+.revealed{opacity:1; transform: none}
+
+/* Hover lift for cards */
+.card:hover{transform: translateY(-6px)}
+
+/* Form input focus glow */
+.form-control:focus{box-shadow:0 8px 30px rgba(13,110,253,.08); border-color:var(--primary); transition:box-shadow .18s ease;border-radius:10px}
+
+/* Modal animation override for scale */
+.modal .modal-content{border-radius:12px; transform: translateY(20px) scale(.98); opacity:0; transition: transform .24s ease, opacity .22s ease}
+.modal.show .modal-content{transform:none; opacity:1}
+
+/* Tiny utilities */
+.object-cover{object-fit:cover}
+.container{max-width:1150px}
+
+/* Page transition */
+@keyframes pageIn{
+  to{opacity:1; transform:none}
+}
+
+/* small screens */
+@media(max-width:767px){
+  .hero-note{padding:1.25rem}
+  .carousel-img{height:260px}
+}
+
+/* subtle kenburns on carousel images */
+.carousel .carousel-item img{transform:scale(1); transition:transform 8s linear}
+.carousel .carousel-item.active img{transform:scale(1.06)}
+
+/* accessible focus outlines */
+a:focus, button:focus, input:focus{outline:3px solid rgba(13,110,253,.12); outline-offset:3px}
+.top-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 40px;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 12px 18px;
+            width: 300px;
+            border-radius: 8px;
+            border: 1.5px solid #ccc;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-bar input:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 6px rgba(78,115,223,0.4);
+        }
+
+        select {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1.5px solid #ccc;
+            font-size: 15px;
+            outline: none;
+        }
+
+        /* ---------------- GRID ---------------- */
+        .mentor-section {
+            padding: 10px 40px 60px 40px;
+        }
+
+        .mentor-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* ---------------- MENTOR CARD ---------------- */
+        .mentor-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            transition: 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-8px);
+            border: 2px solid #4e73df;
+            box-shadow: 0 8px 25px rgba(78,115,223,0.25);
+        }
+
+        .mentor-card img {
+            width: 100%;
+            height: 180px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .mentor-name {
+            margin-top: 14px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .mentor-field {
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            background: #4e73df;
+            color: white;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #2e59d9;
+        }
+
+        /* ---------------- POPUP MODAL ---------------- */
+        .modal-bg {
+            position: fixed;
+            top: 0; left: 0;
+            height: 100%; width: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-box {
+            background: white;
+            width: 430px;
+            padding: 20px;
+            border-radius: 14px;
+            animation: fadeIn 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            width: 32px;
+            height: 32px;
+            background: #222;
+            color: #fff;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+/* =========================
+   BOOKING CARD ALIGNMENT FIX
+   ========================= */
+
+#bookingGrid .mentor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+/* Mentor image */
+#bookingGrid .mentor-card img {
+  height: 180px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+/* Name + field */
+#bookingGrid .mentor-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+#bookingGrid .mentor-field {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* Date & time input groups */
+#bookingGrid label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+#bookingGrid input[type="date"],
+#bookingGrid input[type="time"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  margin-top: 4px;
+}
+
+/* Button group */
+#bookingGrid .mentor-card button {
+  width: 50%;
+  margin-top: 3px;
+  
+}
+
+/* Confirm button */
+#bookingGrid .confirm-booking {
+  background: var(--primary);
+}
+
+/* Remove button */
+#bookingGrid button[style] {
+  background: #dc3545 !important;
+}
+
+       

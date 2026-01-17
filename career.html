@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Explorer | Connect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-fade">
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+       
+          <img src="Adobe Express - file.png" alt="" width="80px" height="80px" style="border-radius: 50%;">
+      
+        <div>
+          <div class="h6 mb-0">CONNECT</div>
+          <small class="text-muted">Pick Your Path Confidently</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-lg-center me-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+        </ul>
+        <a href="auth.html" class="btn btn-primary btn-sm">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+<!-- TOP CONTROLS -->
+<section class="top-controls">
+  <h2>Explore Careers</h2>
+  <div class="search-bar">
+    <input type="text" id="mainFieldSearch" placeholder="Search main field (Engineering, Medical...)" />
+  </div>
+</section>
+
+<!-- MAIN FIELD SECTION -->
+<section class="mentor-section">
+  <div id="mainFieldGrid" class="mentor-grid">
+
+    <!-- MAIN FIELD CARD -->
+    <div class="mentor-card" data-field="engineering">
+      <img src="" alt="Engineering" />
+      <div class="mentor-name">Engineering</div>
+      <div class="mentor-field">Technology & Innovation</div>
+      <button class="btn select-main">Select</button>
+    </div>
+
+    <div class="mentor-card" data-field="medical">
+      <img src="" alt="Medical" />
+      <div class="mentor-name">Medical</div>
+      <div class="mentor-field">Healthcare & Medicine</div>
+      <button class="btn select-main">Select</button>
+    </div>
+
+    <div class="mentor-card" data-field="business">
+      <img src="" alt="Business" />
+      <div class="mentor-name">Business</div>
+      <div class="mentor-field">Management & Commerce</div>
+      <button class="btn select-main">Select</button>
+    </div>
+
+    <div class="mentor-card" data-field="design">
+      <img src="" alt="Arts & Design" />
+      <div class="mentor-name">Arts & Design</div>
+      <div class="mentor-field">Creativity & Visuals</div>
+      <button class="btn select-main">Select</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUBFIELD SECTION -->
+<section class="mentor-section" id="subFieldSection" style="display:none;">
+  <h3 style="padding:0 40px;">Sub Fields</h3>
+  <div id="subFieldGrid" class="mentor-grid"></div>
+</section>
+
+<!-- MENTOR SECTION -->
+<section class="mentor-section" id="mentorSection" style="display:none;">
+  <h3 style="padding:0 40px;">Mentors</h3>
+  <div id="mentorGrid" class="mentor-grid"></div>
+</section>
+
+<!-- POPUP MODAL -->
+<div class="modal-bg" id="popupModal">
+  <div class="modal-box">
+    <button class="modal-close" id="popupClose">×</button>
+    <img src="" class="modal-img" />
+    <h3 id="popupTitle"></h3>
+    <p id="popupContent"></p>
+  </div>
+</div>
+<script src="main.js"></script>
+<script src="career.js"></script>
+</body>
+</html>
